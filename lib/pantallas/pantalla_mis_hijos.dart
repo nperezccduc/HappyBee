@@ -6,6 +6,7 @@ import '../servicios/servicio_usuarios.dart';
 import '../utilidades/validaciones.dart';
 import 'pantalla_principal.dart';
 import 'pantalla_registro_nino.dart';
+import 'pantalla_editar_nino.dart';
 
 class PantallaMisHijos extends StatefulWidget {
   const PantallaMisHijos({super.key, required this.apoderado});
@@ -105,6 +106,22 @@ class _PantallaMisHijosState extends State<PantallaMisHijos> {
             leading: const Text('🐝', style: TextStyle(fontSize: 28)),
             title: Text(nino.nombreCompleto),
             subtitle: Text('Edad: ${nino.edadActual} años'),
+            trailing: IconButton(icon: const Icon(Icons.edit),
+            tooltip: 'Editar perfil del niño',
+            onPressed: () async {
+              final actualizado = await Navigator.push<bool>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => PantallaEditarNino(nino: nino),
+                ),
+                
+              );
+
+              if (actualizado == true) {
+                _cargar();
+              }
+            },
+            ),
             onTap: () {
               Navigator.push(
                 context,

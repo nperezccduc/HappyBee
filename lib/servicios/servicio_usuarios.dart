@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
+import 'package:firebase_auth/firebase_auth.dart';
 import '../modelos/nino.dart';
 import '../modelos/usuario.dart';
 import '../utilidades/validaciones.dart';
@@ -27,6 +27,45 @@ class ServicioUsuarios {
       throw ErrorAplicacion('Error al guardar datos. Inténtalo nuevamente.');
     }
   }
+
+  Future<void> actualizarNino(Nino nino) async {
+    try {
+      final usuario = FirebaseAuth.instance.currentUser;
+
+    if (usuario == null || usuario.uid != nino.apoderadoId) {
+      throw ErrorAplicacion('No tienes permiso para editar este niño.');
+    }
+
+    final referencia = _ninos.doc(nino.id);
+
+    await _firestore.runTransaction((transaccion) async {
+      final documento = await transaccion.get(referencia);
+
+      if (!documento.exists) {
+        throw ErrorAplicacion('No se encontró el perfil.');
+      }
+
+      if (documento.data()?['apoderadoId'] != usuario.uid) {
+        throw ErrorAplicacion('Este perfil no pertenece a tu cuenta.');
+      }
+
+      transaccion.update(referencia, {
+        'nombre': nino.nombre,
+        'apellido': nino.apellido,
+        'fechaNacimiento': Timestamp.fromDate(nino.fechaNacimiento),
+        'edad': nino.edad,
+        'sexo': nino.sexo,
+      });
+    });
+  } on ErrorAplicacion {
+    rethrow;
+  } on FirebaseException catch (error) {
+    throw ErrorAplicacion(
+      _mensajeFirestore(error, 'No se pudo actualizar el perfil.'),
+    );
+  }
+}
+
 
   Future<Usuario> obtenerUsuario(String uid) async {
     try {
