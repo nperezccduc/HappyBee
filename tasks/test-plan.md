@@ -88,8 +88,8 @@ Procedimiento:
 Resultado esperado:
 Los datos permanecen guardados y la sesión se gestiona correctamente.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprovado.
+Evidencia: screenshots/P-05-datos-guardados.png
 
 ### P-06: Iniciar sesión de cepillado
 Requerimientos: RF-06 y RF-07
@@ -102,8 +102,10 @@ Procedimiento:
 Resultado esperado:
 Comienza el temporizador y se muestra la guía visual.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobada.
+Evidencia: screenshots/P-06-inicio.png 
+           screenshots/P06-progreso.png 
+           screenshots/P06-finalizado.png.
 
 ### P-07: Captura aleatoria durante el cepillado
 Requerimiento: RF-08
@@ -202,8 +204,8 @@ Evidencia: Pendiente.
 | P-02 | Aprobada | screenshots/P-02-login.png |
 | P-03 | Aprobada | screenshots/P-03-error-login.png |
 | P-04 | Aprobada | screenshots/P-04-edicion.png / screenshots/P-04-actualizado.png  |
-| P-05 | Pendiente | Pendiente |
-| P-06 | Pendiente | Pendiente |
+| P-05 | Aprobada | screenshots/P-05-datos-guardados.png |
+| P-06 | Aprobada | screenshots/P-06-inicio.png / screenshots/P06-progreso.png / screenshots/P06-finalizado.png |
 | P-07 | Pendiente | Pendiente |
 | P-08 | Pendiente | Pendiente |
 | P-09 | Pendiente | Pendiente |
