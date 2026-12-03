@@ -196,8 +196,10 @@ Procedimiento:
 Resultado esperado:
 La aplicación se instala y funciona correctamente en Android.
 
-Estado: Pendiente.
-Evidencia:
+Estado: Aprobado.
+Evidencia: screenshots/P-12-apk-abierto.png 
+           screenshots/P-12-apk-en-emulador.png 
+           screenshots/P-12-apk-instalado-terminal.png
 
 ## 4. Registro de resultados
 
@@ -214,7 +216,7 @@ Evidencia:
 | P-09 | Aprobado | screenshots/P-09-sesion-firestore.png |
 | P-10 | Aprobada | screenshots/P10-nino-pedro.png / screenshots/P10-nino-nico.png |
 | P-11 | Aprobada | screenshots/P-11-historial.png / screenshots/P-11-cepillado-completo |
-| P-12 | Pendiente | Pendiente |
+| P-12 | Aprobada | screenshots/P-12-apk-abierto.png / screenshots/P-12-apk-en-emulador.png / screenshots/P-12-apk-instalado-terminal.png |
 
 ## 5. Criterios de aprobación
 Una prueba se considera aprobada cuando:
