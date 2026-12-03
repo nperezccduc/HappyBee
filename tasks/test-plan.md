@@ -134,8 +134,8 @@ Procedimiento:
 Resultado esperado:
 La aplicación permite finalizar y guardar la sesión sin evidencia fotográfica.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobado.
+Evidencia: screenshots/P08-error-acceso-denegado.png.
 
 ### P-09: Finalizar y guardar sesión
 Requerimiento: RF-05
@@ -149,8 +149,8 @@ Procedimiento:
 Resultado esperado:
 Se registra la fecha, duración, estado y perfil infantil asociado, sin duplicar la sesión.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobado.
+Evidencia: screenshots/P-09-sesion-firestore.png
 
 ### P-10: Acceso no autorizado
 Requerimientos: RF-03, RF-05 y RF-08
@@ -164,8 +164,9 @@ Procedimiento:
 Resultado esperado:
 Las reglas de seguridad bloquean el acceso no autorizado.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobada.
+Evidencia: screenshots/P10-nino-pedro.png
+           screenshots/P10-nino-nico.png
 
 ### P-11: Consultar panel e historial
 Requerimiento: RF-26
@@ -179,8 +180,9 @@ Procedimiento:
 Resultado esperado:
 Se muestran los registros correspondientes al apoderado autenticado.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobado.
+Evidencia: screenshots/P-11-historial.png 
+           screenshots/P-11-cepillado-completo.
 
 ### P-12: Instalar APK release
 Requerimiento: Distribución Android
@@ -195,7 +197,7 @@ Resultado esperado:
 La aplicación se instala y funciona correctamente en Android.
 
 Estado: Pendiente.
-Evidencia: Pendiente.
+Evidencia:
 
 ## 4. Registro de resultados
 
@@ -208,10 +210,10 @@ Evidencia: Pendiente.
 | P-05 | Aprobada | screenshots/P-05-datos-guardados.png |
 | P-06 | Aprobada | screenshots/P-06-inicio.png / screenshots/P06-progreso.png / screenshots/P06-finalizado.png |
 | P-07 | aprobada | screenshots/P-07-solicitud.png / screenshots/P-07-camara_emulada.png  |
-| P-08 | Pendiente | Pendiente |
-| P-09 | Pendiente | Pendiente |
-| P-10 | Pendiente | Pendiente |
-| P-11 | Pendiente | Pendiente |
+| P-08 | Aprobada | screenshots/P08-error-acceso-denegado.png |
+| P-09 | Aprobado | screenshots/P-09-sesion-firestore.png |
+| P-10 | Aprobada | screenshots/P10-nino-pedro.png / screenshots/P10-nino-nico.png |
+| P-11 | Aprobada | screenshots/P-11-historial.png / screenshots/P-11-cepillado-completo |
 | P-12 | Pendiente | Pendiente |
 
 ## 5. Criterios de aprobación
