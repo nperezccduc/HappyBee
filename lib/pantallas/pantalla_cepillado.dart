@@ -1,15 +1,22 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'dart:math';
+import 'pantalla_camara.dart';
 
 class PantallaCepillado extends StatefulWidget {
   const PantallaCepillado({super.key});
 
   @override
   State<PantallaCepillado> createState() => _PantallaCepilladoState();
+  
 }
 
 class _PantallaCepilladoState extends State<PantallaCepillado> {
+  final int momentoFoto = 30 + Random().nextInt(61);
+
+bool fotoSolicitada = false;
+String? rutaFoto;
   int segundos = 120;
   Timer? temporizador;
   bool iniciado = false;
@@ -38,33 +45,118 @@ class _PantallaCepilladoState extends State<PantallaCepillado> {
     return instrucciones[indice];
   }
 
-  void iniciarCepillado() {
-    if (iniciado) return;
+  
+void iniciarCepillado() {
+  if (iniciado || terminado) return;
 
-    setState(() {
-      iniciado = true;
-      terminado = false;
-    });
+  setState(() {
+    iniciado = true;
+  });
 
-    temporizador = Timer.periodic(
-      const Duration(seconds: 1),
-      (timer) {
-        if (segundos > 1) {
-          setState(() {
-            segundos--;
-          });
-        } else {
-          timer.cancel();
+  arrancarTemporizador();
+}
 
-          setState(() {
-            segundos = 0;
-            iniciado = false;
-            terminado = true;
-          });
-        }
-      },
-    );
+Future<void> solicitarFoto() async {
+  final aceptar = await showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) => AlertDialog(
+      title: const Text('¡Momento de una fotografía!'),
+      content: const Text(
+        'HappyBee quiere utilizar la cámara para '
+        'registrar una evidencia del cepillado. '
+        'Puedes continuar sin tomarla.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Omitir'),
+        ),
+        ElevatedButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: const Text('Usar cámara'),
+        ),
+      ],
+    ),
+  );
+
+  if (!mounted || !iniciado) return;
+
+  if (aceptar == true) {
+    try {
+      final resultado = await Navigator.push<String>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const PantallaCamara(),
+        ),
+      );
+
+      if (!mounted || !iniciado) return;
+
+      if (resultado != null) {
+        setState(() {
+          rutaFoto = resultado;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Fotografía capturada correctamente'),
+          ),
+        );
+      }
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No se pudo utilizar la cámara'),
+        ),
+      );
+    }
   }
+
+  if (mounted && iniciado && !terminado) {
+    arrancarTemporizador();
+  }
+}
+
+
+void arrancarTemporizador() {
+  temporizador?.cancel();
+
+  temporizador = Timer.periodic(
+    const Duration(seconds: 1),
+    (timer) {
+      if (!mounted || !iniciado) {
+        timer.cancel();
+        return;
+      }
+
+      setState(() {
+        segundos--;
+      });
+
+      if (segundos <= 0) {
+        timer.cancel();
+
+        setState(() {
+          segundos = 0;
+          iniciado = false;
+          terminado = true;
+        });
+        return;
+      }
+
+      final transcurridos = 120 - segundos;
+
+      if (!fotoSolicitada && transcurridos >= momentoFoto) {
+        fotoSolicitada = true;
+        timer.cancel();
+        solicitarFoto();
+      }
+    },
+  );
+}
 
   void finalizarCepillado() {
     temporizador?.cancel();
