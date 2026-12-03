@@ -26,8 +26,8 @@ Procedimiento:
 Resultado esperado:
 La cuenta se crea en Firebase Authentication.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobada.
+Evidencia: screenshots/P-01-registro.png
 
 ### P-02: Inicio de sesión correcto
 Requerimiento: RF-01 / RF-02
@@ -40,8 +40,8 @@ Procedimiento:
 Resultado esperado:
 El apoderado accede a su pantalla principal.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobado.
+Evidencia: screenshots/P-02-login.png
 
 ### P-03: Credenciales incorrectas
 Requerimiento: RF-01 / RF-02
@@ -54,8 +54,8 @@ Procedimiento:
 Resultado esperado:
 El acceso es rechazado y aparece un mensaje comprensible.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobado.
+Evidencia: screenshots/P-03-error-login.png
 
 ### P-04: Crear y editar perfil infantil
 Requerimiento: RF-03
@@ -71,8 +71,9 @@ Procedimiento:
 Resultado esperado:
 El perfil se crea, modifica y recupera desde Firestore.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobado.
+Evidencia: screenshots/P-04-edicion.png
+           screenshots/P-04-actualizado.png        
 
 ### P-05: Persistencia de datos
 Requerimientos: RF-01 / RF-02, RF-03 y RF-05
@@ -197,10 +198,10 @@ Evidencia: Pendiente.
 
 | Prueba | Estado | Evidencia |
 |---|---|---|
-| P-01 | Pendiente | Pendiente |
-| P-02 | Pendiente | Pendiente |
-| P-03 | Pendiente | Pendiente |
-| P-04 | Pendiente | Pendiente |
+| P-01 | Aprobada | screenshots/P-01-registro.png |
+| P-02 | Aprobada | screenshots/P-02-login.png |
+| P-03 | Aprobada | screenshots/P-03-error-login.png |
+| P-04 | Aprobada | screenshots/P-04-edicion.png / screenshots/P-04-actualizado.png  |
 | P-05 | Pendiente | Pendiente |
 | P-06 | Pendiente | Pendiente |
 | P-07 | Pendiente | Pendiente |
