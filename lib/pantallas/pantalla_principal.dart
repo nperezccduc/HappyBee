@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'pantalla_historial.dart';
 import '../modelos/nino.dart';
 import '../modelos/usuario.dart';
 import '../servicios/servicio_auth.dart';
@@ -177,6 +177,21 @@ class _InicioNino extends StatelessWidget {
               },
               icon: const Icon(Icons.timer),
               label: const Text('Iniciar cepillado'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PantallaHistorial(
+                      childId: nino.id,
+                    ),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.history),
+              label: const Text('Ver historial'),
             ),
 
             const SizedBox(height: 12),
