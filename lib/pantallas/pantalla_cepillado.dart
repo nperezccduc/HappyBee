@@ -3,18 +3,101 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'dart:math';
 import 'pantalla_camara.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../modelos/sesion_cepillado.dart';
+import '../servicios/servicio_cepillado.dart';
 
 class PantallaCepillado extends StatefulWidget {
-  const PantallaCepillado({super.key});
+  final String childId;
+
+  const PantallaCepillado({
+    super.key,
+    required this.childId,
+  });
 
   @override
-  State<PantallaCepillado> createState() => _PantallaCepilladoState();
-  
+  State<PantallaCepillado> createState() =>
+      _PantallaCepilladoState();
 }
 
 class _PantallaCepilladoState extends State<PantallaCepillado> {
-  final int momentoFoto = 30 + Random().nextInt(61);
 
+Future<void> finalizarCepillado() async {
+  if (guardandoSesion || sesionGuardada || terminado) {
+    return;
+  }
+
+  temporizador?.cancel();
+
+  final duracionReal = 120 - segundos;
+
+  setState(() {
+    iniciado = false;
+    terminado = true;
+    guardandoSesion = true;
+  });
+
+  try {
+    final usuario = FirebaseAuth.instance.currentUser;
+
+    if (usuario == null) {
+      throw Exception('No hay un apoderado autenticado');
+    }
+
+    final sesion = SesionCepillado(
+      id: idSesion,
+      childId: widget.childId,
+      apoderadoUid: usuario.uid,
+      fecha: DateTime.now(),
+      duracion: duracionReal,
+      estado: duracionReal >= 120
+          ? 'completada'
+          : 'interrumpida',
+      estadoEvidencia: 'sin_evidencia',
+    );
+
+    await servicioCepillado.guardarSesion(sesion);
+
+    if (!mounted) return;
+
+    setState(() {
+      sesionGuardada = true;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Sesión guardada correctamente'),
+      ),
+    );
+  } catch (e) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Error al guardar sesión: $e'),
+      ),
+    );
+  } finally {
+    if (mounted) {
+      setState(() {
+        guardandoSesion = false;
+      });
+    }
+  }
+}
+
+  final int momentoFoto = 30 + Random().nextInt(61);
+final ServicioCepillado servicioCepillado = ServicioCepillado();
+
+final String idSesion = FirebaseFirestore.instance
+    .collection('brushing_sessions')
+    .doc()
+    .id;
+
+bool guardandoSesion = false;
+bool sesionGuardada = false;
 bool fotoSolicitada = false;
 String? rutaFoto;
   int segundos = 120;
@@ -139,13 +222,9 @@ void arrancarTemporizador() {
       if (segundos <= 0) {
         timer.cancel();
 
-        setState(() {
-          segundos = 0;
-          iniciado = false;
-          terminado = true;
-        });
+        finalizarCepillado();
         return;
-      }
+    }
 
       final transcurridos = 120 - segundos;
 
@@ -158,14 +237,7 @@ void arrancarTemporizador() {
   );
 }
 
-  void finalizarCepillado() {
-    temporizador?.cancel();
-
-    setState(() {
-      iniciado = false;
-      terminado = true;
-    });
-  }
+  
 
   String obtenerZona() {
     int transcurridos = 120 - segundos;

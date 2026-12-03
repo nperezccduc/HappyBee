@@ -119,8 +119,9 @@ Procedimiento:
 Resultado esperado:
 Se obtiene una fotografía real durante una sesión activa.
 
-Estado: Pendiente.
-Evidencia: Pendiente.
+Estado: Aprobada.
+Evidencia: screenshots/P-07-solicitud.png 
+           screenshots/P-07-camara_emulada.png.
 
 ### P-08: Permiso de cámara denegado
 Requerimiento: RF-08
@@ -206,7 +207,7 @@ Evidencia: Pendiente.
 | P-04 | Aprobada | screenshots/P-04-edicion.png / screenshots/P-04-actualizado.png  |
 | P-05 | Aprobada | screenshots/P-05-datos-guardados.png |
 | P-06 | Aprobada | screenshots/P-06-inicio.png / screenshots/P06-progreso.png / screenshots/P06-finalizado.png |
-| P-07 | Pendiente | Pendiente |
+| P-07 | aprobada | screenshots/P-07-solicitud.png / screenshots/P-07-camara_emulada.png  |
 | P-08 | Pendiente | Pendiente |
 | P-09 | Pendiente | Pendiente |
 | P-10 | Pendiente | Pendiente |

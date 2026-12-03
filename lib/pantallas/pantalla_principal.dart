@@ -169,7 +169,9 @@ class _InicioNino extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => const PantallaCepillado(),
+                    builder: (_) => PantallaCepillado(
+                      childId: nino.id,
+                    ),
                   ),
                 );
               },

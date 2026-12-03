@@ -112,7 +112,7 @@ class _PantallaMisHijosState extends State<PantallaMisHijos> {
               final actualizado = await Navigator.push<bool>(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => PantallaEditarNino(nino: nino),
+                  builder: (context) => PantallaEditarNino(nino: nino),
                 ),
                 
               );
