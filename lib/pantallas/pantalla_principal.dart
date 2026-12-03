@@ -6,6 +6,7 @@ import '../servicios/servicio_auth.dart';
 import 'pantalla_login.dart';
 import 'pantalla_mis_hijos.dart';
 import 'pantalla_perfil.dart';
+import 'pantalla_cepillado.dart';
 
 class PantallaPrincipal extends StatelessWidget {
   const PantallaPrincipal({super.key, required this.usuario, this.nino});
@@ -158,9 +159,24 @@ class _InicioNino extends StatelessWidget {
                   context,
                   MaterialPageRoute(builder: (_) => const PantallaActividades()),
                 );
-              },
+              },  
               child: const Text('Actividades'),
             ),
+            const SizedBox(height: 12),
+
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const PantallaCepillado(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.timer),
+              label: const Text('Iniciar cepillado'),
+            ),
+
             const SizedBox(height: 12),
             OutlinedButton(
               onPressed: alCerrarSesion,
